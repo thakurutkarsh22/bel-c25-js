@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Session4 debug</title>
+</head>
+<body>
+  <p>Console output from <code>index.js</code>. Open DevTools (Option-Command-I) to set breakpoints.</p>
+  <pre id="log"></pre>
+  <script>
+    const logEl = document.getElementById("log");
+    const write = console.log.bind(console);
+    console.log = (...args) => {
+      write(...args);
+      logEl.textContent += args.map((value) => {
+        if (typeof value === "string") return value;
+        try {
+          return JSON.stringify(value);
+        } catch {
+          return String(value);
+        }
+      }).join(" ") + "\n";
+    };
+  </script>
+  <script type="module" src="index.js"></script>
+</body>
+</html>
